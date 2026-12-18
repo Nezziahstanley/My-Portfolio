@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, Mail, Menu, X } from 'lucide-react';
 
 function GithubIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -35,6 +35,7 @@ export function PublicLayout() {
   const [open, setOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setOpen(false);
@@ -46,6 +47,17 @@ export function PublicLayout() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Optional keyboard shortcut: Shift + Alt + A → admin login
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.shiftKey && e.altKey && e.key.toLowerCase() === 'a') {
+        navigate('/admin/login');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navigate]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F8FC] text-[#0B1220]">
@@ -194,9 +206,18 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
             <p>© {new Date().getFullYear()} Vincent Stanley Azubuike. All rights reserved.</p>
-            <p>Built with React, TypeScript, Tailwind CSS and Supabase.</p>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <p>Built with React, TypeScript, Tailwind CSS and Supabase.</p>
+              <span className="hidden h-3 w-px bg-slate-200 sm:inline-block" />
+              <Link
+                to="/admin/login"
+                className="font-semibold text-slate-500 transition hover:text-[#00A9D6]"
+              >
+                Admin
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

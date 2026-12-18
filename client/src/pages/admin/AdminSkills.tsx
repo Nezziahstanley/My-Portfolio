@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { supabase, isSupabaseConfigured } from '../../services/supabase';
 import { toast } from '../../utils/toast';
 

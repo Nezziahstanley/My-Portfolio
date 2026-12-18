@@ -56,28 +56,6 @@ export function Home() {
 
   const featuredProjects = projects.filter((p) => p.is_featured).slice(0, 3);
 
-  const technologies = [
-    'HTML5',
-    'CSS3',
-    'JavaScript',
-    'TypeScript',
-    'React',
-    'Tailwind CSS',
-    'Vite',
-    'Node.js',
-    'Express.js',
-    'PHP',
-    'MySQL',
-    'PostgreSQL',
-    'Supabase',
-    'Workbox',
-    'Playwright',
-    'Postman',
-    'VS Code',
-    'Git & GitHub',
-    'Render'
-  ];
-
   const services = [
     {
       number: '01',

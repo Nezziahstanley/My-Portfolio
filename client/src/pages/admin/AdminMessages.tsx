@@ -33,13 +33,6 @@ const STATUS_STYLES: Record<MessageStatus, string> = {
   spam: 'border-rose-200 bg-rose-50 text-rose-700'
 };
 
-const STATUS_DOTS: Record<MessageStatus, string> = {
-  new: 'bg-emerald-500',
-  read: 'bg-slate-400',
-  archived: 'bg-[#00A9D6]',
-  spam: 'bg-rose-500'
-};
-
 /* ============================================================
    ICONS
 ============================================================ */
